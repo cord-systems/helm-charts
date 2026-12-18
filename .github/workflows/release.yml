@@ -26,8 +26,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      # main as it is now, not the pushed SHA: a run queued behind another sees its index commit.
       - uses: actions/checkout@v7.0.1
         with:
+          ref: main
           fetch-depth: 0
       - uses: azure/setup-helm@v5.1.0
         with:
@@ -45,25 +47,34 @@ jobs:
             version=$(yq -r .version "$chart/Chart.yaml")
             # global-one keeps the tags it always had (v1.3.0); any other chart is tagged by name.
             if [ "$name" = global-one ]; then tag="v$version"; else tag="$name-v$version"; fi
-            if gh release view "$tag" > /dev/null 2>&1; then
+            # Each target is checked on its own, so a run after a partial failure finishes the rest.
+            in_release=0; in_oci=0; in_index=0
+            gh release view "$tag" > /dev/null 2>&1 && in_release=1
+            helm show chart "oci://ghcr.io/cord-systems/charts/$name" --version "$version" > /dev/null 2>&1 && in_oci=1
+            [ "$(NAME="$name" VERSION="$version" yq '.entries[env(NAME)][] | select(.version == env(VERSION)) | .version' index.yaml)" = "$version" ] && in_index=1
+            if [ "$in_release$in_oci$in_index" = 111 ]; then
               echo "$name $version: released already"
               continue
             fi
             helm lint --strict "$chart"
             rm -rf .pkg && mkdir .pkg
             helm package "$chart" -d .pkg
-            gh release create "$tag" .pkg/*.tgz --target "$GITHUB_SHA" --title "Release $tag" --notes "Chart $name $version."
-            helm push .pkg/*.tgz oci://ghcr.io/cord-systems/charts
-            helm repo index .pkg --url "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag" --merge index.yaml
-            mv .pkg/index.yaml index.yaml
-            changed=1
+            [ "$in_release" = 1 ] || gh release create "$tag" .pkg/*.tgz --target "$(git rev-parse HEAD)" --title "Release $tag" --notes "Chart $name $version."
+            [ "$in_oci" = 1 ] || helm push .pkg/*.tgz oci://ghcr.io/cord-systems/charts
+            if [ "$in_index" = 0 ]; then
+              helm repo index .pkg --url "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag" --merge index.yaml
+              mv .pkg/index.yaml index.yaml
+              changed=1
+            fi
           done
           rm -rf .pkg
           if [ "$changed" = 1 ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add index.yaml
-            git commit -m "chore(index): add the charts released by ${GITHUB_SHA::7}"
+            git commit -m "chore(index): add the charts released from $(git rev-parse --short HEAD)"
+            # Another push may have landed meanwhile: put this index commit on top of it.
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
       - name: Build the site
