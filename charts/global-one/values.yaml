@@ -218,6 +218,19 @@ image:
 
 
 
+# BEGIN--------------------------- Secret ------------------------
+#secret: # Default [] — each is a Secret named <release>-<name>; keep the values in an encrypted file (SOPS)
+#  - name: app-secrets
+#    stringData:
+#      password: "s3cret"
+#      config.yaml: |
+#        token: abc
+#    data: # already base64, for binary values
+#      device.key: "AAEC"
+# END--------------------------- Secret ------------------------
+
+
+
 # BEGIN--------------------------- Init Containers config ------------------------
 ## For init container
 #initContainers: # Default []
@@ -235,6 +248,12 @@ image:
 #        secret:
 #          name: "init-default-secrets"
 #          key: "init-default-password"
+#    command: ["sh", "-c"] # Optional
+#    args: ["cp -n /seed/* /data/"] # Optional
+#    securityContext: {} # Optional
+#    volumeMounts: # Optional, volumes from 'pvc', 'volume' or 'configMap'
+#      - name: app-data
+#        mountPath: /data
 # END--------------------------- Init Containers config ------------------------
 
 

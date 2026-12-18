@@ -33,6 +33,9 @@ spec:
         {{- if .Values.configMap }}
         checksum/configmap: {{ include (print $.Template.BasePath "/ConfigMap.yaml") . | sha256sum }}
         {{- end }}
+        {{- if .Values.secret }}
+        checksum/secret: {{ include (print $.Template.BasePath "/Secret.yaml") . | sha256sum }}
+        {{- end }}
 
       labels:
         {{- include "global-one.labels" . | nindent 8 }}
@@ -141,6 +144,22 @@ spec:
         {{- range .Values.initContainers }}
         - name: {{ .name }}
           image: "{{ .image.repository }}/{{ .image.name }}:{{ .image.tag }}"
+          {{- with .command }}
+          command:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .args }}
+          args:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .securityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .volumeMounts }}
+          volumeMounts:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           {{- if .env }}
           env:
             {{- range $name, $value := .env }}
