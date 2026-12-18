@@ -3,6 +3,16 @@ entries:
   global-one:
   - apiVersion: v2
     appVersion: 1.0.0
+    created: "2026-12-18T13:42:07.287823153Z"
+    description: A Helm chart for Kubernetes
+    digest: 833861eb8e68703e7738a5ad9f166baabd973271ac1a98eb72f2e12bc49d9889
+    name: global-one
+    type: application
+    urls:
+    - https://github.com/cord-systems/helm-charts/releases/download/v1.4.0/global-one-1.4.0.tgz
+    version: 1.4.0
+  - apiVersion: v2
+    appVersion: 1.0.0
     created: "2026-12-18T11:24:54.95450551Z"
     description: A Helm chart for Kubernetes
     digest: 9271a6106a709927cc849e73b3cd72a6ba0d6358e6f37c1ca74760690843a50d
@@ -181,4 +191,4 @@ entries:
     urls:
     - https://github.com/cord-systems/helm-charts/releases/download/v0.1.7/global-one-0.1.7.tgz
     version: 0.1.7
-generated: "2026-12-18T11:24:54.953652555Z"
+generated: "2026-12-18T13:42:07.287131774Z"
