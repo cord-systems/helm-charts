@@ -9,7 +9,7 @@ entries:
     name: global-one
     type: application
     urls:
-    - https://github.com/MaxTarasenko/helm-global-templates/releases/download/v1.3.0/global-one-1.3.0.tgz
+    - https://github.com/cord-systems/helm-charts/releases/download/v1.3.0/global-one-1.3.0.tgz
     version: 1.3.0
   - apiVersion: v2
     appVersion: 1.0.0
@@ -19,7 +19,7 @@ entries:
     name: global-one
     type: application
     urls:
-    - https://github.com/MaxTarasenko/helm-global-templates/releases/download/v1.2.0/global-one-1.2.0.tgz
+    - https://github.com/cord-systems/helm-charts/releases/download/v1.2.0/global-one-1.2.0.tgz
     version: 1.2.0
   - apiVersion: v2
     appVersion: 1.0.0
@@ -29,7 +29,7 @@ entries:
     name: global-one
     type: application
     urls:
-    - https://github.com/MaxTarasenko/helm-global-templates/releases/download/v1.1.0/global-one-1.1.0.tgz
+    - https://github.com/cord-systems/helm-charts/releases/download/v1.1.0/global-one-1.1.0.tgz
     version: 1.1.0
   - apiVersion: v2
     appVersion: 1.0.0
@@ -39,7 +39,7 @@ entries:
     name: global-one
     type: application
     urls:
-    - https://github.com/MaxTarasenko/helm-global-templates/releases/download/v1.0.8/global-one-1.0.8.tgz
+    - https://github.com/cord-systems/helm-charts/releases/download/v1.0.8/global-one-1.0.8.tgz
     version: 1.0.8
   - apiVersion: v2
     appVersion: 1.0.0
@@ -49,7 +49,7 @@ entries:
     name: global-one
     type: application
     urls:
-    - https://github.com/MaxTarasenko/helm-global-templates/releases/download/v1.0.7/global-one-1.0.7.tgz
+    - https://github.com/cord-systems/helm-charts/releases/download/v1.0.7/global-one-1.0.7.tgz
     version: 1.0.7
   - apiVersion: v2
     appVersion: 1.0.0
@@ -59,7 +59,7 @@ entries:
     name: global-one
     type: application
     urls:
-    - https://github.com/MaxTarasenko/helm-global-templates/releases/download/v1.0.6/global-one-1.0.6.tgz
+    - https://github.com/cord-systems/helm-charts/releases/download/v1.0.6/global-one-1.0.6.tgz
     version: 1.0.6
   - apiVersion: v2
     appVersion: 1.0.0
@@ -69,7 +69,7 @@ entries:
     name: global-one
     type: application
     urls:
-    - https://github.com/MaxTarasenko/helm-global-templates/releases/download/v1.0.5/global-one-1.0.5.tgz
+    - https://github.com/cord-systems/helm-charts/releases/download/v1.0.5/global-one-1.0.5.tgz
     version: 1.0.5
   - apiVersion: v2
     appVersion: 1.0.0
@@ -79,7 +79,7 @@ entries:
     name: global-one
     type: application
     urls:
-    - https://github.com/MaxTarasenko/helm-global-templates/releases/download/v1.0.4/global-one-1.0.4.tgz
+    - https://github.com/cord-systems/helm-charts/releases/download/v1.0.4/global-one-1.0.4.tgz
     version: 1.0.4
   - apiVersion: v2
     appVersion: 1.0.0
@@ -89,7 +89,7 @@ entries:
     name: global-one
     type: application
     urls:
-    - https://github.com/MaxTarasenko/helm-global-templates/releases/download/v1.0.3/global-one-1.0.3.tgz
+    - https://github.com/cord-systems/helm-charts/releases/download/v1.0.3/global-one-1.0.3.tgz
     version: 1.0.3
   - apiVersion: v2
     appVersion: 1.0.0
@@ -99,7 +99,7 @@ entries:
     name: global-one
     type: application
     urls:
-    - https://github.com/MaxTarasenko/helm-global-templates/releases/download/v1.0.2/global-one-1.0.2.tgz
+    - https://github.com/cord-systems/helm-charts/releases/download/v1.0.2/global-one-1.0.2.tgz
     version: 1.0.2
   - apiVersion: v2
     appVersion: 1.0.0
@@ -109,7 +109,7 @@ entries:
     name: global-one
     type: application
     urls:
-    - https://github.com/MaxTarasenko/helm-global-templates/releases/download/v1.0.1/global-one-1.0.1.tgz
+    - https://github.com/cord-systems/helm-charts/releases/download/v1.0.1/global-one-1.0.1.tgz
     version: 1.0.1
   - apiVersion: v2
     appVersion: 1.0.0
@@ -119,7 +119,7 @@ entries:
     name: global-one
     type: application
     urls:
-    - https://github.com/MaxTarasenko/helm-global-templates/releases/download/v1.0.0/global-one-1.0.0.tgz
+    - https://github.com/cord-systems/helm-charts/releases/download/v1.0.0/global-one-1.0.0.tgz
     version: 1.0.0
   - apiVersion: v2
     appVersion: 1.16.0
@@ -129,7 +129,7 @@ entries:
     name: global-one
     type: application
     urls:
-    - https://github.com/MaxTarasenko/helm-global-templates/releases/download/v0.1.11/global-one-0.1.11.tgz
+    - https://github.com/cord-systems/helm-charts/releases/download/v0.1.11/global-one-0.1.11.tgz
     version: 0.1.11
   - apiVersion: v2
     appVersion: 1.16.0
@@ -139,7 +139,7 @@ entries:
     name: global-one
     type: application
     urls:
-    - https://github.com/MaxTarasenko/helm-global-templates/releases/download/v0.1.10/global-one-0.1.10.tgz
+    - https://github.com/cord-systems/helm-charts/releases/download/v0.1.10/global-one-0.1.10.tgz
     version: 0.1.10
   - apiVersion: v2
     appVersion: 1.16.0
@@ -149,7 +149,7 @@ entries:
     name: global-one
     type: application
     urls:
-    - https://github.com/MaxTarasenko/helm-global-templates/releases/download/v0.1.9/global-one-0.1.9.tgz
+    - https://github.com/cord-systems/helm-charts/releases/download/v0.1.9/global-one-0.1.9.tgz
     version: 0.1.9
   - apiVersion: v2
     appVersion: 1.16.0
@@ -159,7 +159,7 @@ entries:
     name: global-one
     type: application
     urls:
-    - https://github.com/MaxTarasenko/helm-global-templates/releases/download/v0.1.8/global-one-0.1.8.tgz
+    - https://github.com/cord-systems/helm-charts/releases/download/v0.1.8/global-one-0.1.8.tgz
     version: 0.1.8
   - apiVersion: v2
     appVersion: 1.16.0
@@ -169,6 +169,6 @@ entries:
     name: global-one
     type: application
     urls:
-    - https://github.com/MaxTarasenko/helm-global-templates/releases/download/v0.1.7/global-one-0.1.7.tgz
+    - https://github.com/cord-systems/helm-charts/releases/download/v0.1.7/global-one-0.1.7.tgz
     version: 0.1.7
 generated: "2025-06-11T12:53:45.046762+03:00"

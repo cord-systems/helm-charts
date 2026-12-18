@@ -1,17 +1,17 @@
 # Add the repository to Helm
 ```shell
-helm repo add helm-global-templates https://maxtarasenko.github.io/helm-global-templates
+helm repo add cord-systems https://cord-systems.github.io/helm-charts
 helm repo update
 ```
 
 # List version
 ```shell
-helm search repo helm-global-templates
+helm search repo cord-systems
 ```
 
 # Install
 ```shell
-helm install my-release-name helm-global-templates/global-one
+helm install my-release-name cord-systems/global-one
 ```
 
 # Scripts
@@ -22,5 +22,5 @@ Environment \
 `NAMESPACE` - namespace \
 `CHARTS_VALUE_OVERRIDE` - if the override file exists
 ```
-sh <(curl -sSL https://raw.githubusercontent.com/MaxTarasenko/helm-global-templates/main/scripts/upgrade.sh)
+sh <(curl -sSL https://raw.githubusercontent.com/cord-systems/helm-charts/main/scripts/upgrade.sh)
 ```

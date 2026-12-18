@@ -5,7 +5,7 @@
     - | # Fix permission kubeconfig file
       chmod 600 $KUBECONFIG
     - | # Upgrade Helm service
-      sh <(curl -sSL https://raw.githubusercontent.com/MaxTarasenko/helm-global-templates/main/scripts/deploy_service.sh)
+      sh <(curl -sSL https://raw.githubusercontent.com/cord-systems/helm-charts/main/scripts/deploy_service.sh)
   artifacts:
     paths:
       - ./container.log

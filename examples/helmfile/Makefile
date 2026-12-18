@@ -1,5 +1,5 @@
 # Script
-SCRIPT_URL := "https://raw.githubusercontent.com/MaxTarasenko/helm-global-templates/main/scripts/helmfile_per_release.sh"
+SCRIPT_URL := "https://raw.githubusercontent.com/cord-systems/helm-charts/main/scripts/helmfile_per_release.sh"
 SCRIPT_PATH := "/tmp/helmfile_per_release.sh"
 
 # Helmfile path

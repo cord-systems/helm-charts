@@ -11,7 +11,7 @@ CHART_NAME="global-one"
 CHART_VERSION=$(yq eval '.version' "$CHART_PATH/Chart.yaml")
 RELEASE_NAME="Release $CHART_VERSION"
 
-REPO="maxtarasenko/helm-global-templates"
+REPO="cord-systems/helm-charts"
 GITHUB_TOKEN=${GITHUB_TOKEN:-"token"}
 BRANCH="main"
 
@@ -72,7 +72,7 @@ echo "The $CHART_VERSION release has been created and the $TAR_FILE file has bee
 
 # Update index.yaml
 echo "Updating index.yaml..."
-REPO_URL="https://github.com/MaxTarasenko/helm-global-templates/releases/download"
+REPO_URL="https://github.com/cord-systems/helm-charts/releases/download"
 helm repo index . --merge index.yaml --url "$REPO_URL/v$CHART_VERSION"
 
 rm "$TAR_FILE"

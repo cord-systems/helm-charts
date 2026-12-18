@@ -14,8 +14,8 @@ for cmd in helm kubectl yq; do
 done
 
 # Default Variables
-REPO_NAME="helm-global-templates"
-REPO_URL="https://maxtarasenko.github.io/helm-global-templates"
+REPO_NAME="cord-systems"
+REPO_URL="https://cord-systems.github.io/helm-charts"
 CHART_NAME="global-one"
 CHART_VERSION=${CHART_VERSION:-""}
 NAMESPACE=${NAMESPACE:-"default"}
