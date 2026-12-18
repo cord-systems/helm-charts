@@ -51,6 +51,10 @@ spec:
         {{- end }}
         {{- end }}
 
+        {{- with .Values.volume }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+
       {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
@@ -98,6 +102,10 @@ spec:
               mountPath: {{ .mountPath }}
             {{- end }}
             {{- end }}
+            {{- end }}
+
+            {{- with .Values.volumeMounts }}
+            {{- toYaml . | nindent 12 }}
             {{- end }}
 
           {{- range $name, $config := .Values.service }}
