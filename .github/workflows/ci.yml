@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: azure/setup-helm@v5.1.0
+        with:
+          version: v4.3.3
+      - name: Lint and render every chart
+        run: |
+          set -euo pipefail
+          for chart in charts/*/; do
+            helm lint --strict "$chart"
+            helm template ci "$chart" > /dev/null
+          done

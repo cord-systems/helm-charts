@@ -1,0 +1,84 @@
+name: release
+
+# A chart whose version has no release yet is released: its archive goes to a GitHub
+# release and to ghcr.io/cord-systems/charts, its entry into index.yaml, and the site
+# (index.yaml for `helm repo add`) to GitHub Pages.
+on:
+  push:
+    branches: [main]
+    paths: ["charts/**", "index.yaml", ".github/workflows/release.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  packages: write
+  pages: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: azure/setup-helm@v5.1.0
+        with:
+          version: v4.3.3
+      - name: Release charts whose version is new
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REGISTRY_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$REGISTRY_TOKEN" | helm registry login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          changed=0
+          for chart in charts/*/; do
+            name=$(yq -r .name "$chart/Chart.yaml")
+            version=$(yq -r .version "$chart/Chart.yaml")
+            # global-one keeps the tags it always had (v1.3.0); any other chart is tagged by name.
+            if [ "$name" = global-one ]; then tag="v$version"; else tag="$name-v$version"; fi
+            if gh release view "$tag" > /dev/null 2>&1; then
+              echo "$name $version: released already"
+              continue
+            fi
+            helm lint --strict "$chart"
+            rm -rf .pkg && mkdir .pkg
+            helm package "$chart" -d .pkg
+            gh release create "$tag" .pkg/*.tgz --target "$GITHUB_SHA" --title "Release $tag" --notes "Chart $name $version."
+            helm push .pkg/*.tgz oci://ghcr.io/cord-systems/charts
+            helm repo index .pkg --url "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag" --merge index.yaml
+            mv .pkg/index.yaml index.yaml
+            changed=1
+          done
+          rm -rf .pkg
+          if [ "$changed" = 1 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.yaml
+            git commit -m "chore(index): add the charts released by ${GITHUB_SHA::7}"
+            git push origin HEAD:main
+          fi
+      - name: Build the site
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp index.yaml _site/index.yaml
+          {
+            echo '<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>cord-systems Helm charts</title>'
+            echo '<p><code>helm repo add cord-systems https://cord-systems.github.io/helm-charts</code></p>'
+            echo "<p><a href=\"index.yaml\">index.yaml</a> · <a href=\"https://github.com/$GITHUB_REPOSITORY\">source</a></p></html>"
+          } > _site/index.html
+      - uses: actions/configure-pages@v6.0.0
+      - uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5.0.1

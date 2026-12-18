@@ -24,3 +24,14 @@ Environment \
 ```
 sh <(curl -sSL https://raw.githubusercontent.com/cord-systems/helm-charts/main/scripts/upgrade.sh)
 ```
+
+# Releasing
+Raise `version` in the chart's `Chart.yaml` and merge to `main`. The `release` workflow
+releases every chart whose version has no release yet: the archive goes to a GitHub release
+(`v<version>` for global-one) and to `oci://ghcr.io/cord-systems/charts`, `index.yaml` gains
+the entry, and GitHub Pages serves it for `helm repo add`.
+
+```shell
+helm install my-release oci://ghcr.io/cord-systems/charts/global-one --version <version>
+```
+
